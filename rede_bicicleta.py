@@ -82,3 +82,13 @@ def prob(evidencia):
 def condicional(alvo, evidencia):
     """P(alvo | evidencia) = P(alvo, evidencia) / P(evidencia)."""
     return prob({**alvo, **evidencia}) / prob(evidencia)
+
+def questao_e():
+    p = condicional({"V": True}, {"Str": "snow_covered"})
+    print(f"(e) P(V=t | Str=snow_covered) = {p:.5f}")
+    print(f"    P(V=f | Str=snow_covered) = {1 - p:.5f}")
+    return p
+
+
+if __name__ == "__main__":
+    questao_e()

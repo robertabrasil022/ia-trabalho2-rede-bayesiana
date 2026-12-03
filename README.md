@@ -73,3 +73,35 @@ Cada variável tem a tabela de seus pais. P(Li | V, B, K) já foi dada no enunci
 | f | t | f | 0,005 |
 | f | f | t | 0,005 |
 | f | f | f | 0 |
+
+
+### (e) P(V | Str = snow_covered)
+
+Marginalizando R:
+
+```
+P(V | snow) = soma sobre R de P(V | R, snow) * P(R | snow)
+            = soma sobre R de P(V | R) * P(R | snow)      (pois P(V | R, Str) = P(V | R))
+```
+
+Falta P(R | snow). Marginalizando Flw, e usando que Str e Flw são independentes, P(Flw | Str) = P(Flw):
+
+```
+P(R=t | snow) = P(R=t | snow, Flw=t) * P(Flw=t) + P(R=t | snow, Flw=f) * P(Flw=f)
+              = 0,9 * 0,01 + 0,7 * 0,99
+              = 0,009 + 0,693
+              = 0,702
+P(R=f | snow) = 1 - 0,702 = 0,298
+```
+
+Então:
+
+```
+P(V=t | snow) = P(V=t | R=t) * P(R=t | snow) + P(V=t | R=f) * P(R=f | snow)
+              = 0,04 * 0,702 + 0,99 * 0,298
+              = 0,02808 + 0,29502
+              = 0,3231
+P(V=f | snow) = 1 - 0,3231 = 0,6769
+```
+
+**Resposta: P(V=t | Str=snow_covered) = 0,3231.** Conferido com o script `rede_bicicleta.py`.
