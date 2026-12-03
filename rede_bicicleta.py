@@ -7,6 +7,7 @@ Estrutura da rede:
     K -> Li
 """
 from itertools import product
+import math
 
 # Para variaveis booleanas, as tabelas guardam P(variavel = True | pais).
 P_STR = {"dry": 0.7, "wet": 0.2, "snow_covered": 0.1}
@@ -90,5 +91,26 @@ def questao_e():
     return p
 
 
+def questao_d():
+    print("(d) Li depende de Str so atraves de V (caminho Str -> R -> V -> Li)")
+    print("    Sem condicionar em V, B, K a dependencia aparece:")
+    for s in DOMINIOS["Str"]:
+        print(f"      P(Li=t | Str={s:13}) = {condicional({'Li': True}, {'Str': s}):.5f}")
+
+    print("    Condicionando nos pais de Li (V, B, K), Str deixa de importar:")
+    tudo_igual = True
+    for v, b, k in product([True, False], repeat=3):
+        esperado = P_LI[(v, b, k)]
+        for s in DOMINIOS["Str"]:
+            obtido = condicional({"Li": True}, {"Str": s, "V": v, "B": b, "K": k})
+            if not math.isclose(obtido, esperado, abs_tol=1e-12):
+                tudo_igual = False
+            print(f"      P(Li=t | Str={s:13}, V={v!s:5}, B={b!s:5}, K={k!s:5}) = {obtido:.5f}  (tabela: {esperado})")
+    print(f"    Todos iguais ao CPT P(Li | V,B,K)? {tudo_igual}")
+    return tudo_igual
+
+
 if __name__ == "__main__":
     questao_e()
+    print()
+    questao_d()

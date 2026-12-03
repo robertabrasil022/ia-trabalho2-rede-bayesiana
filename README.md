@@ -105,3 +105,37 @@ P(V=f | snow) = 1 - 0,3231 = 0,6769
 ```
 
 **Resposta: P(V=t | Str=snow_covered) = 0,3231.** Conferido com o script `rede_bicicleta.py`.
+
+
+### (d) A rede não contém a aresta (Str, Li)
+
+Uma aresta Str → Li só seria necessária se, conhecendo os pais de Li (V, B, K), saber Str ainda mudasse a probabilidade de Li. Vou mostrar que não muda.
+
+A conjunta da rede é:
+
+```
+P(Str, Flw, R, V, B, K, Li) = P(Str) P(Flw) P(R | Str, Flw) P(V | R) P(B) P(K) P(Li | V, B, K)
+```
+
+Somando sobre Li, Flw e R (a soma de P(Li | V, B, K) sobre Li vale 1):
+
+```
+P(Str, V, B, K) = P(Str) P(B) P(K) * soma_Flw soma_R P(Flw) P(R | Str, Flw) P(V | R)
+                = P(Str) P(B) P(K) P(V | Str)
+```
+
+Sem somar sobre Li:
+
+```
+P(Str, V, B, K, Li) = P(Str) P(B) P(K) P(V | Str) P(Li | V, B, K)
+```
+
+Dividindo:
+
+```
+P(Li | Str, V, B, K) = P(Str, V, B, K, Li) / P(Str, V, B, K) = P(Li | V, B, K)
+```
+
+O resultado não depende de Str, logo não há aresta (Str, Li). Em termos de d-separação: o único caminho de Str até Li é Str → R → V → Li, e observar V (pai de Li) bloqueia esse caminho.
+
+Atenção: isso não significa que Str e Li sejam independentes. Sem condicionar em V, B, K a dependência existe, pois Str influencia Li indiretamente. O script mostra P(Li=t | Str=dry) = 0,963, P(Li=t | Str=wet) = 0,833 e P(Li=t | Str=snow_covered) = 0,513, mas todos os P(Li | Str, V, B, K) coincidem com a tabela P(Li | V, B, K).
