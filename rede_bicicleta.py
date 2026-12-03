@@ -6,6 +6,7 @@ Estrutura da rede:
     V -> Li <- B
     K -> Li
 """
+from itertools import product
 
 # Para variaveis booleanas, as tabelas guardam P(variavel = True | pais).
 P_STR = {"dry": 0.7, "wet": 0.2, "snow_covered": 0.1}
@@ -55,3 +56,29 @@ def conjunta(s, flw, r, v, b, k, li):
         * bern(P_K, k)
         * bern(P_LI[(v, b, k)], li)
     )
+
+VARIAVEIS = ["Str", "Flw", "R", "V", "B", "K", "Li"]
+DOMINIOS = {
+    "Str": ["dry", "wet", "snow_covered"],
+    "Flw": [True, False],
+    "R": [True, False],
+    "V": [True, False],
+    "B": [True, False],
+    "K": [True, False],
+    "Li": [True, False],
+}
+
+
+def prob(evidencia):
+    """P(evidencia): soma a conjunta sobre todas as atribuicoes compativeis."""
+    total = 0.0
+    for valores in product(*(DOMINIOS[x] for x in VARIAVEIS)):
+        atrib = dict(zip(VARIAVEIS, valores))
+        if all(atrib[nome] == val for nome, val in evidencia.items()):
+            total += conjunta(*valores)
+    return total
+
+
+def condicional(alvo, evidencia):
+    """P(alvo | evidencia) = P(alvo, evidencia) / P(evidencia)."""
+    return prob({**alvo, **evidencia}) / prob(evidencia)
