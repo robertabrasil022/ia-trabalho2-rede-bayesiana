@@ -139,3 +139,12 @@ P(Li | Str, V, B, K) = P(Str, V, B, K, Li) / P(Str, V, B, K) = P(Li | V, B, K)
 O resultado não depende de Str, logo não há aresta (Str, Li). Em termos de d-separação: o único caminho de Str até Li é Str → R → V → Li, e observar V (pai de Li) bloqueia esse caminho.
 
 Atenção: isso não significa que Str e Li sejam independentes. Sem condicionar em V, B, K a dependência existe, pois Str influencia Li indiretamente. O script mostra P(Li=t | Str=dry) = 0,963, P(Li=t | Str=wet) = 0,833 e P(Li=t | Str=snow_covered) = 0,513, mas todos os P(Li | Str, V, B, K) coincidem com a tabela P(Li | V, B, K).
+
+
+## Como executar
+
+```bash
+python rede_bicicleta.py
+```
+
+O script calcula, por enumeração da conjunta, as respostas de (d) e (e). Usa só a biblioteca padrão do Python.
