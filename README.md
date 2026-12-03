@@ -1,0 +1,1 @@
+# ia-trabalho2-rede-bayesiana
